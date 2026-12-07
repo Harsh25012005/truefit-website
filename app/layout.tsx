@@ -7,7 +7,7 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { graph, organizationSchema, websiteSchema } from "@/lib/schema";
-import { isPlaceholderUrl, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 // Every page on this site is static: built once, served instantly from a CDN.
@@ -43,14 +43,11 @@ export const metadata: Metadata = {
     "darzi app",
   ],
   formatDetection: { telephone: false, email: false, address: false },
-  robots: isPlaceholderUrl
-    ? // Keep preview deployments on the placeholder domain out of search results.
-      { index: false, follow: false }
-    : {
-        index: true,
-        follow: true,
-        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
-      },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
 };
 
 export const viewport: Viewport = {

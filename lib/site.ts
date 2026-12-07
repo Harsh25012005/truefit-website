@@ -3,7 +3,8 @@
  * site goes live (see README.md → "Before you launch").
  */
 
-const PLACEHOLDER_URL = "https://truefit.example.com";
+/** The live address. NEXT_PUBLIC_SITE_URL overrides it, e.g. once there is a custom domain. */
+const DEFAULT_URL = "https://truefitfortailor.vercel.app";
 
 export const site = {
   name: "TrueFit",
@@ -17,10 +18,10 @@ export const site = {
   longDescription:
     "TrueFit is an Android app for tailor shops. It saves client measurements, manages stitching orders and delivery dates, records cash and UPI payments, tracks staff wages and earnings, and sends WhatsApp updates to clients — in English, Hindi or Gujarati, even without internet.",
   /**
-   * TODO(before launch): your real domain, e.g. https://www.truefit.in
-   * Set NEXT_PUBLIC_SITE_URL in the hosting settings (or in .env.local) — no trailing slash.
+   * Used for canonical URLs, the sitemap, robots.txt, social cards and structured data.
+   * To change it, set NEXT_PUBLIC_SITE_URL in the hosting settings — no trailing slash.
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || PLACEHOLDER_URL).replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_URL).replace(/\/+$/, ""),
   locale: "en_IN",
   language: "en-IN",
   /** Date the site content was last reviewed (YYYY-MM-DD). Shown in sitemap and llms.txt. */
@@ -57,8 +58,6 @@ export const site = {
     languages: ["English", "Hindi", "Gujarati"],
   },
 } as const;
-
-export const isPlaceholderUrl = site.url === PLACEHOLDER_URL;
 
 export const socialLinks = Object.values(site.social).filter(Boolean) as string[];
 

@@ -52,9 +52,9 @@ twice.
 
 ## Before you launch
 
-1. **Domain** — set `NEXT_PUBLIC_SITE_URL` (e.g. `https://www.truefit.in`, no trailing slash) in
-   your hosting settings. Until it is set the site tells search engines **not** to index it, so
-   a preview copy never shows up in Google.
+1. **Domain** — the site uses `https://truefitfortailor.vercel.app` and is open to search
+   engines. If you move to a custom domain, set `NEXT_PUBLIC_SITE_URL` (no trailing slash) in
+   your hosting settings.
 2. **Contact details** — replace the placeholders in `lib/site.ts`: email, WhatsApp number,
    city/state and `legalName`. Placeholder values are kept out of the structured data
    automatically.
